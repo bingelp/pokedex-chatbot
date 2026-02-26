@@ -1,0 +1,257 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pokedex",
+  "type": "object",
+  "required": [
+    "pokemon",
+    "type_effectiveness",
+    "damage"
+  ],
+  "properties": {
+    "pokemon": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The National Pokedex index number."
+          },
+          "name": {
+            "type": "string",
+            "description": "The lowercase common name of the Pokemon."
+          },
+          "category": {
+            "type": "string",
+            "description": "The official classification of the Pokemon species."
+          },
+          "generation": {
+            "type": "string",
+            "description": "The specific game generation where the Pokemon was introduced."
+          },
+          "is_legendary": {
+            "type": "boolean",
+            "description": "Indicates if the Pokemon belongs to a Legendary group."
+          },
+          "is_mythical": {
+            "type": "boolean",
+            "description": "Indicates if the Pokemon is a Mythical species (usually event-only)."
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "An array of one or two elemental types assigned to the Pokemon."
+          },
+          "height": {
+            "type": "number",
+            "description": "Height of the Pokemon in meters."
+          },
+          "weight": {
+            "type": "number",
+            "description": "Weight of the Pokemon in kilograms."
+          },
+          "habitat": {
+            "type": "string",
+            "description": "The natural environment where this Pokemon is typically found."
+          },
+          "evolves_from": {
+            "type": "string",
+            "description": "The name of the previous evolutionary stage, or 'None' if it is basic."
+          },
+          "description": {
+            "type": "string",
+            "description": "A flavor text entry providing lore or biological details."
+          },
+          "stats": {
+            "type": "object",
+            "description": "A collection of base numerical values for combat performance.",
+            "properties": {
+              "hp": {
+                "type": "integer",
+                "description": "Base Hit Points."
+              },
+              "attack": {
+                "type": "integer",
+                "description": "Base Physical Attack power."
+              },
+              "defense": {
+                "type": "integer",
+                "description": "Base Physical Defense capability."
+              },
+              "special_attack": {
+                "type": "integer",
+                "description": "Base Special Attack power."
+              },
+              "special_defense": {
+                "type": "integer",
+                "description": "Base Special Defense capability."
+              },
+              "speed": {
+                "type": "integer",
+                "description": "Base Speed which determines move order."
+              }
+            },
+            "required": [
+              "hp",
+              "attack",
+              "defense",
+              "special_attack",
+              "special_defense",
+              "speed"
+            ]
+          },
+          "abilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of passive innate traits the Pokemon may possess, including Hidden Abilities."
+          },
+          "cry_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Direct link to the audio file of the Pokemon's vocalization."
+          },
+          "shiny_sprite_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the alternative 'Shiny' color palette image."
+          },
+          "sprite_url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the standard visual representation image."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "types",
+          "stats"
+        ],
+        "additionalProperties": true
+      },
+      "description": "An array of Pokemon entries, each containing detailed information about a specific species."
+    },
+    "type_effectiveness": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "immune": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "weak_to": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strong_against": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "An array of type effectiveness entries, detailing how each elemental type interacts with others in terms of damage multipliers."
+    },
+    "damage": {
+      "type": "object",
+      "properties": {
+        "strong_against": {
+          "type": "object",
+          "properties": {
+            "multiplier": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false
+        },
+        "weak_to": {
+          "type": "object",
+          "properties": {
+            "multiplier": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false
+        },
+        "neutral": {
+          "type": "object",
+          "properties": {
+            "multiplier": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false
+        },
+        "immune": {
+          "type": "object",
+          "properties": {
+            "multiplier": {
+              "type": "number"
+            },
+            "description": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "multiplier"
+          ],
+          "additionalProperties": false
+        },
+        "dual_type_mode": {
+          "type": "string",
+          "enum": [
+            "multiply",
+            "add"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "strong_against",
+        "weak_to",
+        "neutral",
+        "immune"
+      ],
+      "description": "An object summarizing the overall damage multipliers for a Pokemon based on its types, including how dual-type interactions are calculated and any relevant notes.",
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
